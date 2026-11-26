@@ -1,0 +1,1030 @@
+/* ===== Pizza Mart - style.css ===== */
+:root {
+  --red: #ff3b30;
+  --orange: #ff9500;
+  --yellow: #ffd60a;
+  --green: #00c853;
+  --pink: #ff2d87;
+  --blue: #1e90ff;
+  --bg: #fffaf0;
+  --alt: #fff0d6;
+  --card: #ffffff;
+  --text: #2b1b12;
+  --muted: #7a6558;
+  --line: #f0dcc0;
+  --radius: 18px;
+  --shadow: 0 8px 24px rgba(255, 59, 48, .15);
+}
+
+body.dark {
+  --bg: #1a1210;
+  --alt: #241914;
+  --card: #2e211a;
+  --text: #fff3e6;
+  --muted: #c9b29f;
+  --line: #4a352a;
+  --shadow: 0 8px 24px rgba(0, 0, 0, .5)
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background .3s, color .3s
+}
+
+h1,
+h2,
+h3,
+.logo {
+  font-family: 'Baloo 2', cursive;
+  line-height: 1.15
+}
+
+a {
+  color: var(--red)
+}
+
+img {
+  max-width: 100%
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px
+}
+
+#progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 5px;
+  width: 0;
+  background: linear-gradient(90deg, var(--yellow), var(--red), var(--pink));
+  z-index: 200
+}
+
+/* Header + responsive nav */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 5%;
+  background: var(--card);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .1)
+}
+
+.logo {
+  font-size: 1.7rem;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 800
+}
+
+.logo span {
+  color: var(--red)
+}
+
+nav {
+  display: flex;
+  gap: 6px;
+  margin-left: auto
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 30px;
+  transition: .25s
+}
+
+nav a:hover,
+nav a.active {
+  background: var(--yellow);
+  color: #2b1b12;
+  transform: translateY(-2px)
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px
+}
+
+.burger {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 1.8rem;
+  color: var(--text);
+  cursor: pointer
+}
+
+.icon-btn {
+  position: relative;
+  background: var(--alt);
+  border: 0;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: .25s
+}
+
+.icon-btn:hover {
+  transform: scale(1.12) rotate(8deg)
+}
+
+.icon-btn b {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--red);
+  color: #fff;
+  font-size: .7rem;
+  border-radius: 20px;
+  min-width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--red), var(--orange));
+  color: #fff;
+  border: 0;
+  border-radius: 40px;
+  padding: 12px 26px;
+  font: 800 1rem 'Baloo 2', cursive;
+  cursor: pointer;
+  text-decoration: none;
+  transition: .25s;
+  box-shadow: var(--shadow)
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  filter: brightness(1.08)
+}
+
+.btn.small {
+  padding: 6px 16px;
+  font-size: .9rem
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 3px solid #fff;
+  box-shadow: none
+}
+
+.btn.green {
+  background: linear-gradient(135deg, var(--green), #00e676)
+}
+
+/* Hero with animated background */
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding: 70px 5%;
+  color: #fff;
+  background: linear-gradient(120deg, #ff3b30, #ff9500, #ff2d87, #ffd60a);
+  background-size: 300% 300%;
+  animation: bgMove 12s ease infinite
+}
+
+@keyframes bgMove {
+  0% {
+    background-position: 0 50%
+  }
+
+  50% {
+    background-position: 100% 50%
+  }
+
+  100% {
+    background-position: 0 50%
+  }
+}
+
+.hero-text {
+  max-width: 560px;
+  position: relative;
+  z-index: 2
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  margin: 10px 0;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, .25)
+}
+
+.hero em {
+  color: var(--yellow);
+  font-style: normal;
+  text-decoration: underline wavy
+}
+
+.badge {
+  display: inline-block;
+  background: #fff;
+  color: var(--red);
+  font-weight: 800;
+  border-radius: 30px;
+  padding: 4px 16px
+}
+
+.hero-btns {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+  flex-wrap: wrap
+}
+
+.weather {
+  background: rgba(0, 0, 0, .25);
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 30px;
+  font-size: .9rem
+}
+
+.offer {
+  text-align: center;
+  position: relative;
+  z-index: 2
+}
+
+.offer-circle {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--red);
+  display: grid;
+  place-content: center;
+  margin: 0 auto 10px;
+  font-family: 'Baloo 2';
+  box-shadow: 0 0 0 10px rgba(255, 255, 255, .35);
+  animation: pulse 1.8s infinite
+}
+
+.offer-circle strong {
+  font-size: 4.2rem;
+  line-height: 1
+}
+
+.offer-circle span {
+  font-size: 1.8rem;
+  font-weight: 800
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.08) rotate(-4deg)
+  }
+}
+
+.float {
+  position: absolute;
+  font-size: 3rem;
+  opacity: .55;
+  animation: floaty 7s ease-in-out infinite;
+  z-index: 1
+}
+
+.f1 {
+  top: 10%;
+  left: 45%
+}
+
+.f2 {
+  top: 68%;
+  left: 8%;
+  animation-delay: 1s
+}
+
+.f3 {
+  top: 12%;
+  left: 80%;
+  animation-delay: 2s
+}
+
+.f4 {
+  top: 75%;
+  left: 60%;
+  animation-delay: 3s
+}
+
+.f5 {
+  top: 40%;
+  left: 30%;
+  animation-delay: 4s
+}
+
+@keyframes floaty {
+  50% {
+    transform: translateY(-28px) rotate(18deg)
+  }
+}
+
+/* Sections */
+.section {
+  padding: 56px 5%
+}
+
+.section.alt {
+  background: var(--alt)
+}
+
+.section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  border-left: 8px solid var(--orange);
+  padding-left: 12px
+}
+
+.page-hero {
+  padding: 60px 5%;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(120deg, var(--pink), var(--orange), var(--yellow));
+  background-size: 300% 300%;
+  animation: bgMove 10s ease infinite
+}
+
+.page-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem)
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px
+}
+
+/* Tabs, chips, toolbar */
+.tabs,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px
+}
+
+.tab {
+  border: 0;
+  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: 40px;
+  font: 800 1rem 'Baloo 2';
+  color: #fff;
+  transition: .25s;
+  opacity: .8
+}
+
+.tab:hover {
+  transform: translateY(-3px);
+  opacity: 1
+}
+
+.tab.active {
+  opacity: 1;
+  outline: 4px solid var(--text);
+  outline-offset: 2px
+}
+
+.chip {
+  border: 2px solid var(--orange);
+  background: transparent;
+  color: var(--text);
+  padding: 4px 14px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: .2s
+}
+
+.chip:hover,
+.chip.active {
+  background: var(--orange);
+  color: #fff
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 10px 0;
+  align-items: end
+}
+
+.toolbar label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 700;
+  gap: 4px
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  transition: .2s
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 4px rgba(255, 149, 0, .25);
+  outline: none
+}
+
+.count {
+  color: var(--muted);
+  margin-bottom: 12px
+}
+
+/* Product grid: 4 per row */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: .3s;
+  border: 2px solid transparent
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--c)
+}
+
+.card .pic {
+  position: relative;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  font-size: 4.5rem;
+  background: var(--c);
+  transition: .3s;
+  overflow: hidden
+}
+
+.card:hover .pic {
+  font-size: 5.5rem
+}
+
+.card .pic em {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: #fff;
+  color: var(--red);
+  font: 800 .75rem 'Nunito';
+  font-style: normal;
+  padding: 2px 10px;
+  border-radius: 20px
+}
+
+.card .quick {
+  position: absolute;
+  bottom: -40px;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, .65);
+  color: #fff;
+  font-weight: 800;
+  text-align: center;
+  padding: 6px;
+  transition: .3s
+}
+
+.card:hover .quick {
+  bottom: 0
+}
+
+.card .body {
+  padding: 14px
+}
+
+.card h3 {
+  font-size: 1.15rem
+}
+
+.card .sub {
+  color: var(--muted);
+  font-size: .85rem
+}
+
+.card .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px
+}
+
+.price {
+  font: 800 1.2rem 'Baloo 2';
+  color: var(--red)
+}
+
+.price s {
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 400;
+  margin-right: 4px
+}
+
+.add {
+  border: 0;
+  background: var(--green);
+  color: #fff;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: .2s
+}
+
+.add:hover {
+  transform: rotate(90deg) scale(1.15)
+}
+
+.empty {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 40px;
+  color: var(--muted);
+  font-size: 1.2rem
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px
+}
+
+.gallery button {
+  border: 0;
+  border-radius: var(--radius);
+  height: 160px;
+  font-size: 4rem;
+  cursor: pointer;
+  transition: .35s;
+  background: var(--c)
+}
+
+.gallery button:hover {
+  transform: scale(1.08) rotate(-3deg);
+  box-shadow: var(--shadow)
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .85);
+  display: none;
+  place-items: center;
+  z-index: 400;
+  color: #fff;
+  text-align: center
+}
+
+.lightbox.open {
+  display: grid
+}
+
+.lightbox [data-close] {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-size: 1.8rem;
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer
+}
+
+#lbContent {
+  font-size: 10rem;
+  animation: pop .3s
+}
+
+#lbContent p {
+  font: 800 1.6rem 'Baloo 2'
+}
+
+@keyframes pop {
+  from {
+    transform: scale(.4);
+    opacity: 0
+  }
+}
+
+/* Drawer + modals */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .5);
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s;
+  z-index: 300
+}
+
+#overlay.open {
+  opacity: 1;
+  pointer-events: auto
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: -440px;
+  width: min(420px, 100%);
+  height: 100%;
+  background: var(--card);
+  z-index: 350;
+  padding: 20px;
+  overflow: auto;
+  transition: .35s
+}
+
+.drawer.open {
+  right: 0
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px
+}
+
+.head button {
+  background: none;
+  border: 0;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text)
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -45%);
+  width: min(480px, 94%);
+  max-height: 92vh;
+  overflow: auto;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  z-index: 360;
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s
+}
+
+.modal.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%)
+}
+
+.modal form label,
+#contactForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-weight: 700
+}
+
+.err {
+  color: var(--red);
+  font-size: .82rem;
+  min-height: 1em
+}
+
+input.bad,
+textarea.bad {
+  border-color: var(--red)
+}
+
+.ok {
+  color: var(--green);
+  font-weight: 800;
+  margin-top: 10px
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px
+}
+
+.auth-tabs button {
+  flex: 1;
+  padding: 10px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--alt);
+  color: var(--text);
+  font: 800 1rem 'Baloo 2';
+  cursor: pointer
+}
+
+.auth-tabs button.active {
+  background: var(--red);
+  color: #fff
+}
+
+.pay-methods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0
+}
+
+.pay-methods label {
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  cursor: pointer;
+  margin: 0 !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important
+}
+
+.pay-methods label:has(input:checked) {
+  border-color: var(--green);
+  background: rgba(0, 200, 83, .12)
+}
+
+.qr {
+  text-align: center
+}
+
+.qr img {
+  width: 200px;
+  height: 200px;
+  border-radius: 12px;
+  background: #fff;
+  padding: 6px
+}
+
+.pay-bar {
+  height: 10px;
+  background: var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 12px
+}
+
+.pay-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--green), var(--yellow));
+  transition: width 2s
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: 12px;
+  overflow: hidden
+}
+
+caption {
+  font-weight: 800;
+  padding: 8px;
+  text-align: left
+}
+
+th {
+  background: var(--red);
+  color: #fff;
+  text-align: left
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line)
+}
+
+tbody tr:hover {
+  background: var(--alt)
+}
+
+.qty button {
+  border: 0;
+  background: var(--yellow);
+  color: #2b1b12;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: 800
+}
+
+.totals p {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0
+}
+
+.totals .grand {
+  font: 800 1.3rem 'Baloo 2';
+  border-top: 2px dashed var(--line);
+  margin-top: 6px;
+  padding-top: 8px
+}
+
+/* About / contact bits */
+.bar {
+  height: 14px;
+  background: var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 14px
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--green), var(--yellow));
+  transition: width 1.5s
+}
+
+.stats label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700
+}
+
+details {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 10px
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 800
+}
+
+details[open] {
+  border-color: var(--orange)
+}
+
+address {
+  font-style: normal
+}
+
+.map {
+  width: 100%;
+  height: 280px;
+  border: 0;
+  border-radius: var(--radius);
+  margin-top: 10px
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 100px);
+  background: #2b1b12;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 30px;
+  z-index: 500;
+  transition: .35s
+}
+
+.toast.show {
+  transform: translate(-50%, 0)
+}
+
+.site-footer {
+  background: #2b1b12;
+  color: #fff;
+  text-align: center;
+  padding: 28px 5%
+}
+
+.site-footer a {
+  color: var(--yellow)
+}
+
+/* Responsive */
+@media (max-width:1100px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr)
+  }
+}
+
+@media (max-width:800px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr)
+  }
+
+  .two-col {
+    grid-template-columns: 1fr
+  }
+
+  .burger {
+    display: block;
+    margin-left: auto
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--card);
+    padding: 12px 5%;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, .15)
+  }
+
+  nav.open {
+    display: flex
+  }
+
+  .hero {
+    padding: 50px 5%
+  }
+}
+
+@media (max-width:480px) {
+  .grid {
+    grid-template-columns: 1fr
+  }
+
+  .pay-methods {
+    grid-template-columns: 1fr
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  * {
+    animation: none !important;
+    transition: none !important
+  }
+}

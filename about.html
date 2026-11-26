@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us | Pizza Mart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="about">
+  <div id="progress"></div>
+  <header class="site-header">
+    <a class="logo" href="index.html">🍕 Pizza<span>Mart</span></a>
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#menu">Menu</a>
+      <a href="index.html#deals">Deals</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <div class="actions">
+      <button id="themeBtn" class="icon-btn" title="Dark / light mode">🌙</button>
+      <button id="authBtn" class="btn small">Sign In</button>
+      <button id="cartBtn" class="icon-btn" aria-label="Cart">🛒<b id="cartCount">0</b></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero"><h1>About Pizza Mart</h1><p>Fresh dough, real cheese, and fast delivery across Gujrat.</p></section>
+
+    <section class="section two-col">
+      <article>
+        <h2>Our story</h2>
+        <p>Pizza Mart was started by <b>Ayesha Yaqoob</b> in Gujrat with one idea: fast food should be fresh, hot and fairly priced. Every pizza is stretched by hand, every shawarma is wrapped to order, and every drink is served ice cold.</p>
+        <p>This website lets you browse the menu, filter by price, pay online and track your order. Need help? <a href="contact.html">Contact us</a> or read our menu on the <a href="index.html#menu">home page</a>.</p>
+      </article>
+      <article class="stats">
+        <h2>What customers say</h2>
+        <label>Taste <span>96%</span></label><div class="bar"><i data-w="96"></i></div>
+        <label>Delivery speed <span>90%</span></label><div class="bar"><i data-w="90"></i></div>
+        <label>Value for money <span>93%</span></label><div class="bar"><i data-w="93"></i></div>
+      </article>
+    </section>
+
+    <section class="section alt">
+      <h2>Price table</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Starting prices (PKR)</caption>
+          <thead><tr><th>Category</th><th>Popular item</th><th>Starting price</th><th>Prep time</th></tr></thead>
+          <tbody>
+            <tr><td>Pizza</td><td>Chicken Tikka Pizza</td><td>Rs 950</td><td>20 min</td></tr>
+            <tr><td>Shawarma</td><td>Zinger Shawarma</td><td>Rs 280</td><td>10 min</td></tr>
+            <tr><td>Burger</td><td>Double Beef Burger</td><td>Rs 350</td><td>12 min</td></tr>
+            <tr><td>Pasta</td><td>Creamy Alfredo</td><td>Rs 550</td><td>15 min</td></tr>
+            <tr><td>Fast Food</td><td>Loaded Fries</td><td>Rs 250</td><td>8 min</td></tr>
+            <tr><td>Cold Drinks</td><td>Mint Margarita</td><td>Rs 150</td><td>3 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Questions</h2>
+      <details><summary>How long does delivery take?</summary><p>Usually 30 to 45 minutes inside Gujrat city.</p></details>
+      <details><summary>How can I pay?</summary><p>Card, JazzCash or Easypaisa number, scanning a QR code, or cash on delivery.</p></details>
+      <details><summary>Do I need an account?</summary><p>Yes. Create one with Sign Up. If your email already has an account, we will take you to Sign In.</p></details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><b>Pizza Mart</b> · Gujrat, Punjab, Pakistan</p>
+    <p>Owner: Ayesha Yaqoob · <a href="contact.html">Contact us</a></p>
+  </footer>
+</body>
+</html>

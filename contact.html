@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | Pizza Mart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="contact">
+  <div id="progress"></div>
+  <header class="site-header">
+    <a class="logo" href="index.html">🍕 Pizza<span>Mart</span></a>
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#menu">Menu</a>
+      <a href="index.html#deals">Deals</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <div class="actions">
+      <button id="themeBtn" class="icon-btn" title="Dark / light mode">🌙</button>
+      <button id="authBtn" class="btn small">Sign In</button>
+      <button id="cartBtn" class="icon-btn" aria-label="Cart">🛒<b id="cartCount">0</b></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero"><h1>Contact Us</h1><p>Questions, party orders or feedback? Write to us.</p></section>
+
+    <section class="section two-col">
+      <article>
+        <h2>Visit or call</h2>
+        <address>
+          <p><b>Ayesha Yaqoob</b><br>Owner, Pizza Mart</p>
+          <p>📍 Gujrat, Punjab, Pakistan</p>
+          <p>📞 <a href="tel:+920000000000">+92 000 0000000</a></p>
+          <p>✉️ <a href="mailto:hello@pizzamart.example">hello@pizzamart.example</a></p>
+          <p>🕒 Every day, 11:00 AM to 2:00 AM</p>
+        </address>
+        <iframe title="Pizza Mart location in Gujrat" class="map" loading="lazy"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=74.04%2C32.54%2C74.12%2C32.60&amp;layer=mapnik"></iframe>
+      </article>
+
+      <article>
+        <h2>Send a message</h2>
+        <form id="contactForm" novalidate>
+          <label>Full name <input name="name" type="text" placeholder="Your name"><span class="err"></span></label>
+          <label>Email <input name="email" type="email" placeholder="you@example.com"><span class="err"></span></label>
+          <label>Phone <input name="phone" type="tel" placeholder="03XX-XXXXXXX"><span class="err"></span></label>
+          <label>Message <textarea name="message" rows="5" placeholder="How can we help?"></textarea><span class="err"></span></label>
+          <button class="btn" type="submit">Send message</button>
+          <p class="ok" id="contactOk" hidden></p>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><b>Pizza Mart</b> · Gujrat, Punjab, Pakistan</p>
+    <p>Owner: Ayesha Yaqoob · <a href="about.html">About us</a></p>
+  </footer>
+</body>
+</html>

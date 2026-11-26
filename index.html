@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pizza Mart - Pizza, shawarma, burgers, pasta and cold drinks in Gujrat.">
+  <title>Pizza Mart | Fast Food in Gujrat</title>
+  <!-- External referencing: Google Fonts (absolute URL) -->
+
+   <link rel="icon" href="logo.png?v=2">
+   <!-- <img src="logo.png" style="width:60px; height:60px; border-radius:50%;"> -->
+<!-- <h1>PizzaMart</h1> -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap"
+    rel="stylesheet">
+  <!-- Relative referencing: local files -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body data-page="home">
+  <div id="progress"></div>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">🍕 Pizza<span>Mart</span></a>
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#menu">Menu</a>
+      <a href="index.html#deals">Deals</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <div class="actions">
+      <button id="themeBtn" class="icon-btn" title="Dark / light mode">🌙</button>
+      <button id="authBtn" class="btn small">Sign In</button>
+      <button id="cartBtn" class="icon-btn" aria-label="Cart">🛒<b id="cartCount">0</b></button>
+      <button onclick="placeOrderOnWhatsApp()" class="btn small">Place Order on WhatsApp</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <span class="float f1">🍕</span><span class="float f2">🍔</span><span class="float f3">🥤</span><span
+        class="float f4">🌯</span><span class="float f5">🍝</span>
+      <div class="hero-text">
+        <p class="badge">🔥 Grand Opening Offer</p>
+        <h1>Hot, cheesy &amp; <em>delivered fast</em> in Gujrat</h1>
+        <p>Pizza, shawarma, burgers, pasta and ice-cold drinks. Order online and pay by card, JazzCash, QR or cash.</p>
+        <div class="hero-btns">
+          <a class="btn" href="#menu">Order now</a>
+          <a class="btn ghost" href="#deals">See deals</a>
+        </div>
+        <p class="weather" id="weather">Checking Gujrat weather…</p>
+      </div>
+      <div class="offer">
+        <div class="offer-circle"><strong>20%</strong><span>OFF</span></div>
+        <p>on every order<br>Ends in <b id="countdown">--:--:--</b></p>
+      </div>
+    </section>
+
+    <!-- DEALS -->
+    <section id="deals" class="section">
+      <h2>Today's deals</h2>
+      <div class="grid" id="dealGrid"></div>
+    </section>
+
+    <!-- MENU with search, filter, sort -->
+    <section id="menu" class="section alt">
+      <h2>Our menu</h2>
+      <div class="tabs" id="catTabs" role="tablist"></div>
+      <div class="chips" id="subChips"></div>
+      <form class="toolbar" onsubmit="return false">
+        <label>Search
+          <input type="search" id="search" placeholder="Try 'tikka' or 'cheese'">
+        </label>
+        <label>Sort by
+          <select id="sort">
+            <option value="rating">Top rated</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="az">Name: A to Z</option>
+          </select>
+        </label>
+        <label>Max price: <b id="priceVal">2000</b>
+          <input type="range" id="price" min="100" max="2000" step="50" value="2000">
+        </label>
+      </form>
+      <p class="count" id="count"></p>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section">
+      <h2>Food gallery</h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><b>Pizza Mart</b> · Gujrat, Punjab, Pakistan</p>
+    <p>Owner: Ayesha Yaqoob · <a href="contact.html">Contact us</a> · <a href="about.html">About us</a></p>
+    <!-- Absolute URL = full web address -->
+    <p><a href="https://www.openstreetmap.org/search?query=Gujrat" target="_blank" rel="noopener">Find us on the map</a>
+    </p>
+  </footer>
+
+  <div id="lightbox" class="lightbox"><button data-close>✕</button>
+    <div id="lbContent"></div>
+  </div>
+</body>
+
+</html>
